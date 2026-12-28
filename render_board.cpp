@@ -12,22 +12,17 @@ Vector2 conv_square_to_screen(square square) {
     return screen_pos;
 }
 
-screen_box get_square_screen_box(square square) {
-    Vector2 screen_pos = {square.col * square_width, square.row * square_height};
-    int x1 = square.col * square_width - square_width / 2;
-    int x2 = square.col * square_width + square_width / 2;
-    int y1 = square.row * square_height - square_height / 2;
-    int y2 = square.row * square_height + square_height / 2;
-    screen_box box = {x1, x2, y1, y2};
-    return box;
-}
-
 void render_piece_to_square(piece piece, square square) {
     if (piece.id != EMPTY) {
         Texture2D piece_texture = get_piece_texture(piece);
         Vector2 screen_pos = conv_square_to_screen(square);
         DrawTextureEx(piece_texture, screen_pos, 0.0f, 0.25f, WHITE);
     }
+}
+
+void render_piece_to_pos(piece piece, Vector2 pos, float size, float rotation) {
+    Texture2D piece_texture = get_piece_texture(piece);
+    DrawTextureEx(piece_texture, pos, rotation, size, WHITE);
 }
 
 void draw_board_squares() {
@@ -49,17 +44,15 @@ void draw_overlay_square(square square, Color color) {
     DrawRectangle(pos.x, pos.y, square_width, square_height, color);
 }
 
-void draw_board_pieces(piece piece_layout[8][8]) {
-    for (int row = 0; row < 8; ++row) {
-        for (int col = 0; col < 8; ++col) {
-            render_piece_to_square(piece_layout[row][col], {row, col});
-        }
-    }
+void draw_overlay_circle(square square, Color color) {
+    Vector2 pos = conv_square_to_screen(square);
+    DrawCircle(pos.x + square_width / 2, pos.y + square_height / 2, (square_width + square_height) / 12, color);
 }
 
-square get_hovered_square(Vector2 mousePos) {
-    square square;
-    square.col = std::clamp(mousePos.x / square_width, 0.0f, 7.0f);
-    square.row = std::clamp(mousePos.y / square_height, 0.0f, 7.0f);
-    return square;
+void draw_board_pieces(piece boardLayout[8][8]) {
+    for (int row = 0; row < 8; ++row) {
+        for (int col = 0; col < 8; ++col) {
+            render_piece_to_square(boardLayout[row][col], {row, col});
+        }
+    }
 }

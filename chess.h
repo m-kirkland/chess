@@ -13,14 +13,17 @@ const float square_width = boardWidth / boardXSquares;
 enum PieceColour { WHITE_PIECE = 0, BLACK_PIECE = 1};
 enum PieceType   { EMPTY = 0, PAWN = 1, ROOK = 2, KNIGHT = 3, BISHOP = 4, QUEEN = 5, KING = 6 };
 
-extern Texture2D pieceTextures[2][7];
-
 struct square { int row, col; };
 struct piece { int colour, id; };
-struct screen_box { int x1, x2, y1, y2; };
+
+extern Texture2D pieceTextures[2][7];
+extern piece boardLayout[8][8];
 
 void draw_board_squares();
-void draw_board_pieces(piece piece_layout[8][8]);
+void draw_board_pieces(piece boardLayout[8][8]);
 void draw_overlay_square(square square, Color color);
+void draw_overlay_circle(square square, Color color);
 square get_hovered_square(Vector2 mousePos);
 void draw_hovered_box();
+void render_piece_to_pos(piece piece, Vector2 pos, float size = 0.25f, float rotation = 0.0f);
+void move_handler();

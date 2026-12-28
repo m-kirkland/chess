@@ -2,6 +2,17 @@
 
 Texture2D pieceTextures[2][7];
 
+piece boardLayout[8][8] = {
+    {{BLACK_PIECE, ROOK}, {BLACK_PIECE, KNIGHT}, {BLACK_PIECE, BISHOP}, {BLACK_PIECE, QUEEN}, {BLACK_PIECE, KING}, {BLACK_PIECE, BISHOP}, {BLACK_PIECE, KNIGHT}, {BLACK_PIECE, ROOK}},
+    {{BLACK_PIECE, PAWN}, {BLACK_PIECE, PAWN}, {BLACK_PIECE, PAWN}, {BLACK_PIECE, PAWN}, {BLACK_PIECE, PAWN}, {BLACK_PIECE, PAWN}, {BLACK_PIECE, PAWN}, {BLACK_PIECE, PAWN}},
+    {},
+    {},
+    {},
+    {},
+    {{WHITE_PIECE, PAWN}, {WHITE_PIECE, PAWN}, {WHITE_PIECE, PAWN}, {WHITE_PIECE, PAWN}, {WHITE_PIECE, PAWN}, {WHITE_PIECE, PAWN}, {WHITE_PIECE, PAWN}, {WHITE_PIECE, PAWN}},
+    {{WHITE_PIECE, ROOK}, {WHITE_PIECE, KNIGHT}, {WHITE_PIECE, BISHOP}, {WHITE_PIECE, QUEEN}, {WHITE_PIECE, KING}, {WHITE_PIECE, BISHOP}, {WHITE_PIECE, KNIGHT}, {WHITE_PIECE, ROOK}}
+};
+
 int main(void) {
     SetConfigFlags(FLAG_MSAA_4X_HINT | FLAG_WINDOW_HIGHDPI | FLAG_WINDOW_TOPMOST); // important
     InitWindow(screenWidth, screenHeight, "chess");
@@ -20,23 +31,14 @@ int main(void) {
     pieceTextures[BLACK_PIECE][ROOK] = LoadTexture("pieces/rook-b.png");
     pieceTextures[WHITE_PIECE][ROOK] = LoadTexture("pieces/rook-w.png");
 
-    piece piece_layout[8][8] = {
-        {{BLACK_PIECE, ROOK}, {BLACK_PIECE, KNIGHT}, {BLACK_PIECE, BISHOP}, {BLACK_PIECE, QUEEN}, {BLACK_PIECE, KING}, {BLACK_PIECE, BISHOP}, {BLACK_PIECE, KNIGHT}, {BLACK_PIECE, ROOK}},
-        {{BLACK_PIECE, PAWN}, {BLACK_PIECE, PAWN}, {BLACK_PIECE, PAWN}, {BLACK_PIECE, PAWN}, {BLACK_PIECE, PAWN}, {BLACK_PIECE, PAWN}, {BLACK_PIECE, PAWN}, {BLACK_PIECE, PAWN}},
-        {},
-        {},
-        {},
-        {},
-        {{WHITE_PIECE, PAWN}, {WHITE_PIECE, PAWN}, {WHITE_PIECE, PAWN}, {WHITE_PIECE, PAWN}, {WHITE_PIECE, PAWN}, {WHITE_PIECE, PAWN}, {WHITE_PIECE, PAWN}, {WHITE_PIECE, PAWN}},
-        {{WHITE_PIECE, ROOK}, {WHITE_PIECE, KNIGHT}, {WHITE_PIECE, BISHOP}, {WHITE_PIECE, QUEEN}, {WHITE_PIECE, KING}, {WHITE_PIECE, BISHOP}, {WHITE_PIECE, KNIGHT}, {WHITE_PIECE, ROOK}}
-    };
-
     while (!WindowShouldClose()) { // main loop
         BeginDrawing();
 
         draw_board_squares();
         draw_hovered_box();
-        draw_board_pieces(piece_layout);
+        draw_board_pieces(boardLayout);
+
+        move_handler();
 
         EndDrawing();
     }
