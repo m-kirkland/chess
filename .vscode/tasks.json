@@ -19,6 +19,7 @@
                 "${workspaceFolder}/main.cpp",
                 "${workspaceFolder}/render_board.cpp",
                 "${workspaceFolder}/move_handler.cpp",
+                "${workspaceFolder}/fen.cpp",
                 "-o",
                 "${workspaceFolder}/chess",
                 "-lSDL3",
